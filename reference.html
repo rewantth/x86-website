@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>x86 and x64 Register and Instruction Explorer</title>
+    <meta name="description" content="Search x86 and x64 registers and instructions. See which registers pass arguments, which a function must preserve, and short NASM examples.">
+    <meta name="author" content="rewantth">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#cc9900">
+    <link rel="canonical" href="https://rewantth.github.io/x86-website/reference.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="x86 and x64 Register and Instruction Explorer">
+    <meta property="og:description" content="Which registers pass arguments, which must be preserved, and what each instruction does.">
+    <meta property="og:url" content="https://rewantth.github.io/x86-website/reference.html">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/styles.css">
+    <script src="assets/reference-data.js" defer></script>
+    <script src="assets/highlight.js" defer></script>
+    <script src="assets/reference.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <h1>Register and Instruction Explorer</h1>
+        <p><a href="index.html">Back to the calling conventions lesson</a></p>
+    </header>
+
+    <main id="main" class="explorer" tabindex="-1">
+        <noscript>
+            <p class="card">The explorer needs JavaScript. The <a href="index.html">calling conventions lesson</a> works without it.</p>
+        </noscript>
+
+        <search>
+            <!-- [html-validate-disable-next wcag/h32: results update as you type, so there is nothing to submit] -->
+            <form id="filters" class="card filters" hidden>
+                <div class="field field-search">
+                    <label for="search">Search</label>
+                    <input type="search" id="search" autocomplete="off" spellcheck="false" placeholder="Try eax, shadow or push">
+                </div>
+                <div class="field">
+                    <label for="convention">Calling convention</label>
+                    <select id="convention">
+                        <option value="">All conventions</option>
+                        <option value="x86">x86 (32-bit)</option>
+                        <option value="sysv">System V x64 (Linux, macOS)</option>
+                        <option value="win64">Microsoft x64 (Windows)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="type">Show</label>
+                    <select id="type">
+                        <option value="">Everything</option>
+                        <optgroup label="Registers">
+                            <option value="registers">All registers</option>
+                            <option value="argument">Argument registers</option>
+                            <option value="return">Return value registers</option>
+                            <option value="caller">Caller-saved registers</option>
+                            <option value="callee">Callee-saved registers</option>
+                        </optgroup>
+                        <optgroup label="Instructions">
+                            <option value="instructions">All instructions</option>
+                            <option value="stack">Stack</option>
+                            <option value="control">Control flow</option>
+                            <option value="data">Data movement</option>
+                            <option value="math">Arithmetic and logic</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <button type="reset" class="reset">Reset filters</button>
+            </form>
+        </search>
+
+        <p id="count" role="status"></p>
+        <div id="empty" class="card" hidden>
+            <p>Nothing matches those filters.</p>
+            <button type="button" id="clear" class="reset">Show everything</button>
+        </div>
+        <div id="results" class="results"></div>
+    </main>
+
+    <footer class="site-footer">
+        <p>Covers general-purpose integer registers. Floating-point and vector registers are not listed.</p>
+        <p><a href="https://github.com/rewantth/x86-website">Source on GitHub</a></p>
+    </footer>
+</body>
+</html>
