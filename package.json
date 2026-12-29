@@ -1,0 +1,20 @@
+{
+  "name": "x86-website",
+  "private": true,
+  "description": "x86 and x64 calling conventions lesson with a register and instruction explorer",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "validate": "html-validate index.html reference.html",
+    "test": "node --test",
+    "links": "linkinator index.html reference.html README.md --markdown --retry --skip \"^https://rewantth\\.github\\.io/\"",
+    "check": "npm run validate && npm test && npm run links"
+  },
+  "devDependencies": {
+    "html-validate": "^11.30.0",
+    "jsdom": "^31.3.0",
+    "linkinator": "^8.1.0"
+  }
+}
